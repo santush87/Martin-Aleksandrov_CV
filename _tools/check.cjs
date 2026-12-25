@@ -66,6 +66,24 @@ async function exportCV(browser) {
   await page.close();
 }
 
+async function checkProjectSources(page) {
+  const projects = page.locator('#portfolio > div > article');
+  const repos = ['configuration_management_service', 'EV-ChargingStationAPI'];
+  assert.equal(await projects.count(), repos.length);
+  for (const [index, repo] of repos.entries()) {
+    const project = projects.nth(index);
+    const base = 'https://github.com/santush87/' + repo + '/';
+    const root = await project.locator('h4 a').getAttribute('href');
+    const revision = root.split('/').pop();
+    assert.match(revision, /^[0-9a-f]{40}$/);
+    assert.equal(root, base + 'tree/' + revision);
+    const links = await project.locator('a').evaluateAll(items => items.map(a => a.href));
+    assert(links.every(url => url === root || url.startsWith(root + '/')
+      || url.startsWith(base + 'blob/' + revision + '/')), 'Mixed source revisions in ' + repo);
+    assert(links.some(url => url.includes('/src/test/')), 'Missing test link in ' + repo);
+  }
+}
+
 async function check(page, width) {
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
@@ -77,6 +95,7 @@ async function check(page, width) {
   });
 
   await page.goto(site);
+  await checkProjectSources(page);
   const theme = page.locator('#theme');
   for (const colorScheme of ['light', 'dark']) {
     await page.emulateMedia({ colorScheme });

@@ -5,20 +5,20 @@ body {
   flex-direction: column;
   background: white;
   color: var(--ink);
-  font-size: 10.25pt;
-  line-height: 1.34;
+  font-size: 10pt;
+  line-height: 1.26;
 }
 main { display: contents }
 :focus-visible { outline: none }
 #about { overflow: visible }
 #contact { order: 1 }
 #experience { order: 2 }
-#skill { order: 3 }
-#portfolio { order: 4 }
+#portfolio { order: 3 }
+#skill { order: 4 }
 #education { order: 5 }
 header, .skip, .actions, .portrait, h1 br, .summary, svg, h2 span,
 .timeline summary::before, summary::after, .timeline details::before, a[target]::after,
-.back, #contact h2, #portfolio .label, .stack, .implementation, .example, #portfolio .links {
+.back, #contact h2, #portfolio > div > .label, .stack, .web-only, .implementation, .example, #portfolio .links {
   display: none !important;
 }
 .wrap, .section, .hero, .products, .email, .links { display: block; width: auto; margin: 0; padding: 0 }
@@ -47,14 +47,14 @@ h2, #education #languages {
   color: var(--accent);
   letter-spacing: -.02em;
   text-transform: none;
-  margin: 14pt 0 7pt;
+  margin: 10pt 0 5pt;
 }
 h2::after, #languages::after { content: ""; flex: 1; border-top: .6pt solid #abc2bd; margin-bottom: 3pt }
 
 /* The first task remains visible on screen, even for collapsed roles. */
 .timeline, .timeline details:not(:last-child), .timeline summary { padding: 0 }
 .timeline details::details-content { content-visibility: visible; display: block }
-.timeline details + details { margin-top: 10pt }
+.timeline details + details { margin-top: 7pt }
 .timeline summary { grid-template-columns: 1fr max-content; align-items: baseline }
 .dates { grid-area: 1 / 2; font-size: 9.5pt; font-weight: 600; padding: 0; color: var(--body) }
 .job { grid-area: 1 / 1; font-size: 11pt }
@@ -68,7 +68,10 @@ dl div + div { border: 0; margin: 2pt 0 0; padding: 0 }
 #skill dl div { grid-template-columns: 105pt 1fr; gap: 6pt }
 h4 { font: 700 10.5pt/1.35 "DM Sans", sans-serif; letter-spacing: normal }
 h4, article p { display: inline; margin: 0 }
-.products article + article, .project, .project + .project { margin-top: 7pt; padding: 0; border: 0 }
+.project-group, .project + .project { border: 0; padding: 0; margin-top: 5pt }
+.project-group h3 { font: 700 10pt/1.26 "DM Sans", sans-serif; letter-spacing: 0; text-transform: none; color: var(--ink) }
+.project { margin: 0 }
+.products article, .project-group .project { margin-top: 2pt }
 .training div { grid-template-columns: 1fr max-content; align-items: baseline }
 .training dt { order: 2; font-size: 10pt }
 #education h3.label { display: inline-block; font-size: 9.5pt; letter-spacing: 0; text-transform: none; margin: 6pt 8pt 0 0; color: var(--ink) }

@@ -120,39 +120,35 @@
     <section id="portfolio" tabindex="-1" class="wrap section" aria-labelledby="work">
       <h2 id="work"><span>02</span>Selected projects</h2>
       <div>
-        <h3 class="label">Mobile apps in development</h3>
-        <p class="stack">I use Spring Boot for both APIs and React Native with Expo for the mobile apps.</p>
-        <div class="products">
-          <article>
-            <h4>Futboria</h4>
-            <p>Developing a football analytics platform with Spring Boot and React Native, featuring automated data synchronization, match predictions, personalized notifications and subscription management.</p>
-          </article>
-          <article>
-            <h4>Doctoro</h4>
-            <p>Developing a healthcare booking platform with dynamic appointment scheduling, availability management, patient notifications and booking reliability features.</p>
-          </article>
-        </div>
-
         <h3 class="label">Public Java projects</h3>
         <article class="project">
-          <h4><a href="https://github.com/santush87/configuration_management_service" target="_blank" rel="noopener noreferrer" aria-describedby="external">Configuration Management Service</a></h4>
-          <p>Built a Java API that stores settings by application and environment in PostgreSQL, invalidates Redis cache entries and publishes change events to Kafka.</p>
+          <h4><a href="https://github.com/santush87/configuration_management_service/tree/7d8e6530f1ea939b293dda792d9d6250dc76373b" target="_blank" rel="noopener noreferrer" aria-describedby="external">Configuration Management Service</a></h4>
+          <p class="web-only">Teams can change an application’s settings in one environment without affecting another.</p>
+          <p>Built a Java 25 API with Spring Boot 4 and a standalone Java SDK. Added JWT-based RBAC and optimistic concurrency with ETags. A PostgreSQL transactional outbox supports recovery after Kafka outages. Generation checks prevent stale Redis cache refills.</p>
           <details class="implementation">
             <summary>Implementation details</summary>
-            <p>When a value changes, the service saves the entry through JPA, evicts the matching Redis key and calls the Kafka publisher before the database transaction commits.</p>
-            <p>The publisher waits for the send result and makes up to three attempts, with delays of 500 ms and 1 second. If all three fail, it logs the error. The database change can still commit without the event reaching Kafka.</p>
+            <p>Role-based access control separates readers, writers and administrators. Clients can send an ETag with <code>If-Match</code>. If another editor has changed the setting, the API rejects the stale write with HTTP 412.</p>
+            <p>With Kafka enabled, the setting and its event commit in one transaction. A relay retries failed sends with backoff. Once it reaches the retry limit, an administrator can requeue the event. A lost acknowledgement can cause duplicate delivery.</p>
+            <p>After commit, the service invalidates the old and new Redis keys on a rename. A delayed read can fill the cache only if its generation still matches. If eviction fails, a stale value may remain until it expires.</p>
             <div class="links">
-              <a href="https://github.com/santush87/configuration_management_service/blob/fb48e244ceb99fd98f0f300d74dabd2b06671604/src/main/java/com/martin/aleksandrov/configuration_management_service/service/ConfigurationService.java#L97-L127" target="_blank" rel="noopener noreferrer" aria-describedby="external">Update logic</a>
-              <a href="https://github.com/santush87/configuration_management_service/blob/fb48e244ceb99fd98f0f300d74dabd2b06671604/src/main/java/com/martin/aleksandrov/configuration_management_service/service/ConfigurationPublisher.java#L30-L49" target="_blank" rel="noopener noreferrer" aria-describedby="external">Kafka publisher</a>
+              <a href="https://github.com/santush87/configuration_management_service/blob/7d8e6530f1ea939b293dda792d9d6250dc76373b/src/main/java/com/martin/aleksandrov/configuration_management_service/service/ConfigurationService.java#L96-L152" target="_blank" rel="noopener noreferrer" aria-describedby="external">Update logic</a>
+              <a href="https://github.com/santush87/configuration_management_service/blob/7d8e6530f1ea939b293dda792d9d6250dc76373b/src/main/java/com/martin/aleksandrov/configuration_management_service/service/Outbox.java#L40-L107" target="_blank" rel="noopener noreferrer" aria-describedby="external">Outbox implementation</a>
+              <a href="https://github.com/santush87/configuration_management_service/blob/7d8e6530f1ea939b293dda792d9d6250dc76373b/src/test/java/com/martin/aleksandrov/configuration_management_service/ConfigurationConsistencyTest.java#L165-L209" target="_blank" rel="noopener noreferrer" aria-describedby="external">Consistency tests</a>
             </div>
           </details>
+          <div class="links">
+            <a href="https://github.com/santush87/configuration_management_service/tree/7d8e6530f1ea939b293dda792d9d6250dc76373b/docs/adr" target="_blank" rel="noopener noreferrer" aria-describedby="external">Architecture decisions</a>
+            <a href="https://github.com/santush87/configuration_management_service/blob/7d8e6530f1ea939b293dda792d9d6250dc76373b/src/test/java/com/martin/aleksandrov/configuration_management_service/OutboxTest.java#L56-L132" target="_blank" rel="noopener noreferrer" aria-describedby="external">Recovery tests</a>
+            <a href="https://github.com/santush87/configuration_management_service/blob/7d8e6530f1ea939b293dda792d9d6250dc76373b/configuration-client/src/main/java/com/martin/aleksandrov/configuration_management_service/client/ConfigurationClient.java" target="_blank" rel="noopener noreferrer" aria-describedby="external">Java SDK</a>
+          </div>
         </article>
         <article class="project">
-          <h4><a href="https://github.com/santush87/EV-ChargingStationAPI" target="_blank" rel="noopener noreferrer" aria-describedby="external">EV Charging Station API</a></h4>
-          <p>Built a Spring Boot API using MySQL spatial queries to find nearby charging stations. Added a test to check how the results change as the search radius increases.</p>
+          <h4><a href="https://github.com/santush87/EV-ChargingStationAPI/tree/8f2ee897d88c9b1299d6be1ec0f58679b03e3c4e" target="_blank" rel="noopener noreferrer" aria-describedby="external">EV Charging Station API</a></h4>
+          <p>A MySQL spatial index cut median first-page query time from <strong>410.7 ms to 16.7 ms</strong> in a <a href="https://github.com/santush87/EV-ChargingStationAPI/blob/8f2ee897d88c9b1299d6be1ec0f58679b03e3c4e/docs/PERFORMANCE.md" target="_blank" rel="noopener noreferrer" aria-describedby="external">10 km radius benchmark</a> with 100,000 synthetic stations.</p>
+          <p class="web-only">The index narrows the search to a bounding box before MySQL calculates distances. The query returned the same 20 nearest stations in the same order as a full scan. The timings exclude the separate count query and HTTP overhead.</p>
           <div class="example">
             <fieldset hidden>
-              <legend>Test example · Search radius</legend>
+              <legend>Test example · Two stations</legend>
               <div class="choices">
                 <label><input type="radio" name="radius" value="0">2 km</label>
                 <label><input type="radio" name="radius" value="1" checked>10 km</label>
@@ -163,10 +159,38 @@
             <p class="expected">The test expects 0 stations within 2 km, 1 within 10 km and 2 within 20 km.</p>
           </div>
           <div class="links">
-            <a href="https://github.com/santush87/EV-ChargingStationAPI/blob/0f552c3f67d8e4f109503f8ae95733e3a83698bd/src/main/java/com/martin/aleksandrov/EVChargingStationAPI/repositories/ChargingStationRepository.java#L17-L18" target="_blank" rel="noopener noreferrer" aria-describedby="external">Spatial query</a>
-            <a href="https://github.com/santush87/EV-ChargingStationAPI/blob/0f552c3f67d8e4f109503f8ae95733e3a83698bd/src/test/java/com/martin/aleksandrov/EVChargingStationAPI/services/impl/ChargingStationServiceImplTest.java#L150-L177" target="_blank" rel="noopener noreferrer" aria-describedby="external">View test on GitHub</a>
+            <a href="https://github.com/santush87/EV-ChargingStationAPI/blob/8f2ee897d88c9b1299d6be1ec0f58679b03e3c4e/src/main/java/com/martin/aleksandrov/EVChargingStationAPI/repositories/NearbyQuery.java#L9-L55" target="_blank" rel="noopener noreferrer" aria-describedby="external">Spatial query</a>
+            <a href="https://github.com/santush87/EV-ChargingStationAPI/blob/8f2ee897d88c9b1299d6be1ec0f58679b03e3c4e/src/test/java/com/martin/aleksandrov/EVChargingStationAPI/services/impl/ChargingStationServiceImplTest.java#L149-L173" target="_blank" rel="noopener noreferrer" aria-describedby="external">Radius test</a>
+            <a href="https://github.com/santush87/EV-ChargingStationAPI/blob/8f2ee897d88c9b1299d6be1ec0f58679b03e3c4e/src/test/java/com/martin/aleksandrov/EVChargingStationAPI/repositories/NearbyBenchmarkTest.java" target="_blank" rel="noopener noreferrer" aria-describedby="external">Benchmark code</a>
           </div>
         </article>
+
+        <section class="project-group" aria-labelledby="open-source">
+          <h3 class="label" id="open-source">Open source contributions</h3>
+          <article class="project">
+            <h4><a href="https://github.com/plamenbotev/orillacart" target="_blank" rel="noopener noreferrer" aria-describedby="external">OrillaCart</a></h4>
+            <p class="web-only">I contribute to OrillaCart, a WordPress e-commerce plugin.</p>
+            <p><a href="https://github.com/plamenbotev/orillacart/pull/1" target="_blank" rel="noopener noreferrer" aria-describedby="external">Prevented duplicate manual orders</a> by moving post-commit work outside the retry loop. <a href="https://github.com/plamenbotev/orillacart/pull/6" target="_blank" rel="noopener noreferrer" aria-describedby="external">Optimized deep pagination</a> by fetching order IDs before loading full records.</p>
+            <p class="web-only">I also <a href="https://github.com/plamenbotev/orillacart/pull/8" target="_blank" rel="noopener noreferrer" aria-describedby="external">fixed price and stock inconsistencies</a> when existing products become translations of one another. The result no longer depends on which language a shopper opens first.</p>
+          </article>
+        </section>
+
+        <section class="project-group" aria-labelledby="mobile-apps">
+          <h3 class="label" id="mobile-apps">Mobile apps in development</h3>
+          <p class="stack">Both apps use Spring Boot for the API and React Native with Expo for the mobile client.</p>
+          <div class="products">
+            <article>
+              <h4>Futboria</h4>
+              <p>Tracks football fixtures and estimates match outcomes from head-to-head results.</p>
+              <p class="web-only">Fans can compare the chances of a home win, draw or away win. I’m adding automatic data updates, personalized notifications and subscriptions.</p>
+            </article>
+            <article>
+              <h4>Doctoro</h4>
+              <p>Finds open appointments using doctors’ schedules, visit length and existing bookings.</p>
+              <p class="web-only">Patients can choose a doctor and book a visit. I’m working on notifications and updating availability as bookings change.</p>
+            </article>
+          </div>
+        </section>
       </div>
     </section>
 
@@ -178,6 +202,10 @@
         <div><dt>Testing &amp; build</dt><dd>JUnit, Mockito, Testcontainers, Maven, Gradle</dd></div>
         <div><dt>Cloud &amp; delivery</dt><dd>AWS (Lambda, CloudWatch), Terraform, Docker, Git, GitHub Actions</dd></div>
         <div><dt>Web &amp; mobile</dt><dd>TypeScript, Angular, React, React Native, Expo</dd></div>
+        <div>
+          <dt>AI-assisted development</dt>
+          <dd>I build coding agents and use Codex, Claude Code, Cursor and SpecFlow. My SDLC links specifications, implementation, automated tests and code review.</dd>
+        </div>
       </dl>
     </section>
 

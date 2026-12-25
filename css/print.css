@@ -1,0 +1,78 @@
+@page { size: A4; margin: 12mm 14mm }
+:root { color-scheme: light; print-color-adjust: exact }
+body {
+  display: flex;
+  flex-direction: column;
+  background: white;
+  color: var(--ink);
+  font-size: 10.25pt;
+  line-height: 1.34;
+}
+main { display: contents }
+:focus-visible { outline: none }
+#about { overflow: visible }
+#contact { order: 1 }
+#experience { order: 2 }
+#skill { order: 3 }
+#portfolio { order: 4 }
+#education { order: 5 }
+header, .skip, .actions, .portrait, h1 br, .summary, svg, h2 span,
+.timeline summary::before, summary::after, .timeline details::before, a[target]::after,
+.back, #contact h2, #portfolio .label, .stack, .implementation, .example, #portfolio .links {
+  display: none !important;
+}
+.wrap, .section, .hero, .products, .email, .links { display: block; width: auto; margin: 0; padding: 0 }
+.intro, details, .timeline summary { position: static; z-index: auto }
+.section { border: 0 }
+.intro { display: grid; grid-template-columns: auto max-content }
+.location { grid-area: 1 / 2; font-size: 8.5pt; margin: 0; color: var(--body) }
+h1 { grid-area: 1 / 1; font-size: 34pt; letter-spacing: -.015em; margin: 0; padding-top: 4pt }
+.role { font-size: 15pt; font-weight: 650; letter-spacing: -.01em }
+a { color: var(--accent); text-decoration: underline; text-underline-offset: 1.5pt }
+#contact { border-bottom: 1pt solid var(--accent); padding: 5pt 0 8pt }
+#contact .links, .email, .portfolio-link, .certificates { display: inline }
+.email, .links { font-size: 10pt; letter-spacing: normal }
+.links a { padding: 0 }
+#contact .links a::before, .certificates a + a::before {
+  content: "·";
+  display: inline-block;
+  margin: 0 7pt;
+  color: var(--body);
+}
+h2, #education #languages {
+  display: flex;
+  align-items: center;
+  gap: 12pt;
+  font: 500 18.5pt/1 var(--serif);
+  color: var(--accent);
+  letter-spacing: -.02em;
+  text-transform: none;
+  margin: 14pt 0 7pt;
+}
+h2::after, #languages::after { content: ""; flex: 1; border-top: .6pt solid #abc2bd; margin-bottom: 3pt }
+
+/* The first task remains visible on screen, even for collapsed roles. */
+.timeline, .timeline details:not(:last-child), .timeline summary { padding: 0 }
+.timeline details::details-content { content-visibility: visible; display: block }
+.timeline details + details { margin-top: 10pt }
+.timeline summary { grid-template-columns: 1fr max-content; align-items: baseline }
+.dates { grid-area: 1 / 2; font-size: 9.5pt; font-weight: 600; padding: 0; color: var(--body) }
+.job { grid-area: 1 / 1; font-size: 11pt }
+.job strong, dd strong { font-size: inherit; display: inline }
+.job strong::after, dd strong::after, h4::after { content: " · "; font-weight: 400 }
+.task { grid-column: 1 / -1; display: list-item; list-style: disc; margin: 2pt 0 0 1.15em }
+.task::marker { color: var(--accent) }
+.timeline ul, .timeline p, .timeline li + li { margin: 2pt 0 0 }
+
+dl div + div { border: 0; margin: 2pt 0 0; padding: 0 }
+#skill dl div { grid-template-columns: 105pt 1fr; gap: 6pt }
+h4 { font: 700 10.5pt/1.35 "DM Sans", sans-serif; letter-spacing: normal }
+h4, article p { display: inline; margin: 0 }
+.products article + article, .project, .project + .project { margin-top: 7pt; padding: 0; border: 0 }
+.training div { grid-template-columns: 1fr max-content; align-items: baseline }
+.training dt { order: 2; font-size: 10pt }
+#education h3.label { display: inline-block; font-size: 9.5pt; letter-spacing: 0; text-transform: none; margin: 6pt 8pt 0 0; color: var(--ink) }
+.certificates { font-size: 9.5pt }
+.certificates a + a::before { margin: 0 4pt }
+.languages { grid-template-columns: 36% 33% 31%; gap: 0; margin: 0; font-size: 10pt }
+.languages dd { font-size: 9.65pt }

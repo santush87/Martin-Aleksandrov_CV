@@ -13,14 +13,14 @@
 
 :root {
   color-scheme: light dark;
-  --paper: light-dark(#faf9f5, #131c1c);
-  --ink: light-dark(#182324, #f3f2ea);
-  --body: light-dark(#445153, #c0cbca);
-  --muted: light-dark(#596667, #a5b6b5);
+  --paper: light-dark(#f8f9f9, #14191f);
+  --ink: light-dark(#182324, #f3f5f6);
+  --body: light-dark(#445153, #c2cad1);
+  --muted: light-dark(#596667, #abb8c4);
   --accent: light-dark(#006960, #7cdbca);
   --on-accent: light-dark(#fff, #102524);
-  --rule: light-dark(#d6dad5, #344443);
-  --tint: light-dark(#eaf2ee, #1d312f);
+  --rule: light-dark(#d6dad5, #333e47);
+  --tint: light-dark(#eaf2ee, #203037);
   --serif: Newsreader, Georgia, serif;
   --header-height: 76px;
 }
@@ -164,7 +164,7 @@ h1 {
   padding: .9rem 1.42rem;
   line-height: 1.45;
   border-radius: 8px;
-  border: 1px solid light-dark(#a6afab, #637875);
+  border: 1px solid light-dark(#a6afab, #6f828d);
   color: var(--ink);
   font-size: 1rem;
 }
@@ -182,7 +182,6 @@ h1 {
   width: 100%;
   height: auto;
   border-radius: 50%;
-  filter: grayscale(1) contrast(1.03);
 }
 .portrait::before {
   content: "";

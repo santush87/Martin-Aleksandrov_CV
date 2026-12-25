@@ -1,0 +1,7 @@
+# Local editor settings
+/.idea/
+*.iml
+/.vscode/settings.json
+
+# macOS
+.DS_Store

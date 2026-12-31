@@ -1,4 +1,4 @@
-@page { size: A4; margin: 12mm 14mm }
+@page { size: A4; margin: 10mm 14mm }
 :root { color-scheme: light; print-color-adjust: exact }
 body {
   display: flex;
@@ -25,8 +25,9 @@ header, .skip, .actions, .portrait, h1 br, .summary, svg, h2 span,
 .intro, details, .timeline summary { position: static; z-index: auto }
 .section { border: 0 }
 .intro { display: grid; grid-template-columns: auto max-content }
-.location { grid-area: 1 / 2; font-size: 8.5pt; margin: 0; color: var(--body) }
-h1 { grid-area: 1 / 1; font-size: 34pt; letter-spacing: -.015em; margin: 0; padding-top: 4pt }
+/* Keep the name together before the location in extracted PDF text. */
+.location { grid-area: 1 / 2; font-size: 8.5pt; letter-spacing: .08em; margin: 0; color: var(--body) }
+h1 { grid-area: 1 / 1; order: -1; font-size: 34pt; letter-spacing: -.015em; margin: 0; padding-top: 4pt }
 .role { font-size: 15pt; font-weight: 650; letter-spacing: -.01em }
 a { color: var(--accent); text-decoration: underline; text-underline-offset: 1.5pt }
 #contact { border-bottom: 1pt solid var(--accent); padding: 5pt 0 8pt }
@@ -46,8 +47,9 @@ h2, #education #languages {
   font: 500 18.5pt/1 var(--serif);
   color: var(--accent);
   letter-spacing: -.02em;
+  word-spacing: .055em;
   text-transform: none;
-  margin: 10pt 0 5pt;
+  margin: 8pt 0 4pt;
 }
 h2::after, #languages::after { content: ""; flex: 1; border-top: .6pt solid #abc2bd; margin-bottom: 3pt }
 

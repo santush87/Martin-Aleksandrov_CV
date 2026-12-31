@@ -85,6 +85,12 @@ async function checkProjectSources(page) {
     assert.equal(revisions.size, 1, 'Mixed source revisions in ' + repo);
     assert(links.some(url => url.includes('/src/test/')), 'Missing test link in ' + repo);
   }
+
+  const tooling = page.locator('#portfolio .project-group').first();
+  assert.match(await tooling.locator('h3').innerText(), /in development/i);
+  const sdlc = tooling.getByRole('link', { name: 'AI-Native SDLC', exact: true });
+  assert.equal(await sdlc.count(), 1);
+  assert.equal(await sdlc.getAttribute('href'), 'https://github.com/santush87/ai-native-sdlc');
 }
 
 async function check(page, width) {

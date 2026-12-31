@@ -72,14 +72,17 @@ async function checkProjectSources(page) {
   assert.equal(await projects.count(), repos.length);
   for (const [index, repo] of repos.entries()) {
     const project = projects.nth(index);
-    const base = 'https://github.com/santush87/' + repo + '/';
-    const root = await project.locator('h4 a').getAttribute('href');
-    const revision = root.split('/').pop();
-    assert.match(revision, /^[0-9a-f]{40}$/);
-    assert.equal(root, base + 'tree/' + revision);
-    const links = await project.locator('a').evaluateAll(items => items.map(a => a.href));
-    assert(links.every(url => url === root || url.startsWith(root + '/')
-      || url.startsWith(base + 'blob/' + revision + '/')), 'Mixed source revisions in ' + repo);
+    const base = 'https://github.com/santush87/' + repo;
+    assert.equal(await project.locator('h4 a').getAttribute('href'), base);
+    const links = await project.locator('a:not(h4 a)').evaluateAll(items => items.map(a => a.href));
+    const revisions = new Set();
+    for (const url of links) {
+      assert(url.startsWith(base + '/'), 'Unexpected source repository: ' + url);
+      const source = url.slice(base.length + 1);
+      assert.match(source, /^(?:tree|blob)\/[0-9a-f]{40}\/.+/);
+      revisions.add(source.split('/')[1]);
+    }
+    assert.equal(revisions.size, 1, 'Mixed source revisions in ' + repo);
     assert(links.some(url => url.includes('/src/test/')), 'Missing test link in ' + repo);
   }
 }

@@ -57,7 +57,8 @@ h2::after, #languages::after { content: ""; flex: 1; border-top: .6pt solid #abc
 .timeline details + details { margin-top: 7pt }
 .timeline summary { grid-template-columns: 1fr max-content; align-items: baseline }
 .dates { grid-area: 1 / 2; font-size: 9.5pt; font-weight: 600; padding: 0; color: var(--body) }
-.job { grid-area: 1 / 1; font-size: 11pt }
+/* Print the job before the date so PDF readers extract the row left to right. */
+.job { grid-area: 1 / 1; order: -1; font-size: 11pt }
 .job strong, dd strong { font-size: inherit; display: inline }
 .job strong::after, dd strong::after, h4::after { content: " · "; font-weight: 400 }
 .task { grid-column: 1 / -1; display: list-item; list-style: disc; margin: 2pt 0 0 1.15em }
